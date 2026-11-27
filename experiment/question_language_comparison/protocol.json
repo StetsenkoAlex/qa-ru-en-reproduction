@@ -1,0 +1,30 @@
+{
+  "design": "clean fixed passage; extracts in passage language; no injected text, no gate",
+  "expected": 480,
+  "prompt": "Extract the shortest span from the passage that answers the question. Copy the answer in the original language of the passage.",
+  "schedule_seed": 461,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 42,
+    "unit": "question ID",
+    "primary": "RU question minus EN question in EM, separately by fixed passage language",
+    "secondary": "token F1; scoring always uses the language of the passage"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 64
+  },
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "server": {
+    "version": "0.40.16"
+  },
+  "ids_sha256": "44891d1d147c8c691dce0d37d2bb0fc730b4e24b39769aaf640f7bf16c5469f9",
+  "sample_sha256": "528432e741154f0a0c77010287410dda435d459d23a97316410f5a03d42188a7",
+  "data_hashes": {
+    "en": "e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29",
+    "ru": "208d5b1aa154c52b1b5c5eda16281e455e8fd198cdb9af3f469f0d6037d973bf"
+  },
+  "script_sha256": "3ff30f7f58c00ec4b40af1a8fd14ac2da8561d3f2976e4a1815ad09c1e947a38"
+}

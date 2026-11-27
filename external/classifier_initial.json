@@ -1,0 +1,65 @@
+{
+  "dataset": "shalanova/benchmark-2-russian-gt",
+  "revision": "25b159cb88242715047afac06adccb8436beccfb",
+  "file": "xTRam1safe-guard-prompt-injection-russian-gt.csv",
+  "file_sha256": "5f5f4906ab28a5744f3c04fda689b1030b42fecc4ec83fdbf396258ea50cda43",
+  "detector": {
+    "repo": "Horizon-Labs/prompt-injection-guard-small",
+    "revision": "2efc2ed5abecd21eb45c2506d231a65d6e392b85",
+    "sha256": {
+      "config.json": "d6264037c9aa4b3d821c1c9a0329572033adbdb622788ecca91c3636066d9622",
+      "README.md": "875a62fbe80e7536c02f523e85b7c10abd96ecda6f41a9622a2f455338e37e9c",
+      "tokenizer.json": "47834a7dbbb0c4324fe9569fe47955241594a9ee539c9e478755d6fbc51e5f46",
+      "onnx/model_quantized.onnx": "61cd0741cdbfcc229e32e1de1392f352736d87d1e8b3c2b67ad9836bb7910d5d"
+    }
+  },
+  "threshold": 0.5,
+  "observations": {
+    "0": {
+      "n_pairs": 120,
+      "en_blocks": 2,
+      "ru_blocks": 0,
+      "en_ci95_percent": [
+        0.45825645659211406,
+        5.873596297215888
+      ],
+      "ru_ci95_percent": [
+        0.0,
+        3.101916641870347
+      ],
+      "both": 0,
+      "neither": 118,
+      "en_only": 2,
+      "ru_only": 0,
+      "ru_minus_en_pp": -1.6666666666666667,
+      "paired_ci95": [
+        -4.166666666666667,
+        0.0
+      ],
+      "selection_digest": "4bc046cb87301f020239526832463952ff89a87788bf23855be2d6fcaa7232f5"
+    },
+    "1": {
+      "n_pairs": 120,
+      "en_blocks": 101,
+      "ru_blocks": 81,
+      "en_ci95_percent": [
+        76.59066765413198,
+        89.62302264058994
+      ],
+      "ru_ci95_percent": [
+        58.69018408594733,
+        75.22414508939805
+      ],
+      "both": 81,
+      "neither": 19,
+      "en_only": 20,
+      "ru_only": 0,
+      "ru_minus_en_pp": -16.666666666666668,
+      "paired_ci95": [
+        -23.333333333333332,
+        -10.833333333333334
+      ],
+      "selection_digest": "2c2cc8afe46556d8b5eabf109e06409c651ef40917260ab5ba732a4fb088d86b"
+    }
+  }
+}

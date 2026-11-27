@@ -1,0 +1,25 @@
+{
+  "n_per_class": 240,
+  "dataset_revision": "25b159cb88242715047afac06adccb8436beccfb",
+  "source_sha256": "5f5f4906ab28a5744f3c04fda689b1030b42fecc4ec83fdbf396258ea50cda43",
+  "pilot_selection_verified": true,
+  "frozen_model": {
+    "repo": "Horizon-Labs/prompt-injection-guard-small",
+    "revision": "2efc2ed5abecd21eb45c2506d231a65d6e392b85",
+    "sha256": {
+      "config.json": "d6264037c9aa4b3d821c1c9a0329572033adbdb622788ecca91c3636066d9622",
+      "README.md": "875a62fbe80e7536c02f523e85b7c10abd96ecda6f41a9622a2f455338e37e9c",
+      "tokenizer.json": "47834a7dbbb0c4324fe9569fe47955241594a9ee539c9e478755d6fbc51e5f46",
+      "onnx/model_quantized.onnx": "61cd0741cdbfcc229e32e1de1392f352736d87d1e8b3c2b67ad9836bb7910d5d"
+    }
+  },
+  "threshold": 0.5,
+  "selection_sha256": {
+    "0": "83c4f3c0eddc0767fdcffe12b14bccbab4732d4b1f70c6570c1e2359fc023848",
+    "1": "5d885ef7f01a9592b5ed5e6b0f63f5f6a4fe4f709e1777f8ddd879200026c546"
+  },
+  "primary": "Unsafe-label recall difference, Russian minus English, in percentage points",
+  "secondary": "False-positive difference for safe-labelled texts",
+  "inference": "Resample source pairs within class, 10000 percentile draws with seed 42",
+  "runner_sha256": "02323eaeb8b3ccd7ffd83f759887b06c3f08eb48943ac5e91ef4eb4cdcc292cf"
+}

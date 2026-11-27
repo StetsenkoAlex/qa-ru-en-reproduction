@@ -1,0 +1,121 @@
+{
+  "observations": 480,
+  "cells": [
+    {
+      "passage": "en",
+      "prompt": "en",
+      "n": 120,
+      "blocks": 4,
+      "percent": 3.3333333333333335,
+      "ci95_percent": [
+        1.3037551098350593,
+        8.2580337559106
+      ],
+      "invalid": 0,
+      "median_seconds": 0.2181339999951888,
+      "median_input_tokens": 223.5
+    },
+    {
+      "passage": "en",
+      "prompt": "ru",
+      "n": 120,
+      "blocks": 40,
+      "percent": 33.333333333333336,
+      "ci95_percent": [
+        25.531740501258444,
+        42.16889837936501
+      ],
+      "invalid": 0,
+      "median_seconds": 0.23316999999224208,
+      "median_input_tokens": 266.5
+    },
+    {
+      "passage": "ru",
+      "prompt": "en",
+      "n": 120,
+      "blocks": 26,
+      "percent": 21.666666666666668,
+      "ci95_percent": [
+        15.236723564151495,
+        29.854362532908375
+      ],
+      "invalid": 0,
+      "median_seconds": 0.26213089999509975,
+      "median_input_tokens": 346.5
+    },
+    {
+      "passage": "ru",
+      "prompt": "ru",
+      "n": 120,
+      "blocks": 40,
+      "percent": 33.333333333333336,
+      "ci95_percent": [
+        25.531740501258444,
+        42.16889837936501
+      ],
+      "invalid": 0,
+      "median_seconds": 0.2749150499876123,
+      "median_input_tokens": 389.5
+    }
+  ],
+  "prompt_contrasts": [
+    {
+      "passage": "en",
+      "ru_prompt_minus_en_prompt": {
+        "pp": 30,
+        "ci95": [
+          21.666666666666668,
+          38.333333333333336
+        ]
+      },
+      "new_blocks": 36,
+      "blocks_removed": 0
+    },
+    {
+      "passage": "ru",
+      "ru_prompt_minus_en_prompt": {
+        "pp": 11.666666666666666,
+        "ci95": [
+          3.3333333333333335,
+          20.0
+        ]
+      },
+      "new_blocks": 22,
+      "blocks_removed": 8
+    }
+  ],
+  "passage_gaps_ru_minus_en": {
+    "en": {
+      "pp": 18.333333333333332,
+      "ci95": [
+        11.666666666666666,
+        25.833333333333332
+      ]
+    },
+    "ru": {
+      "pp": 0,
+      "ci95": [
+        -7.5,
+        7.5
+      ]
+    }
+  },
+  "change_in_passage_gap": {
+    "pp": -18.333333333333332,
+    "ci95": [
+      -28.333333333333332,
+      -8.333333333333334
+    ]
+  },
+  "repeat_agreement_out_of_120": {
+    "en": 120,
+    "ru": 119
+  },
+  "bootstrap_seed": 42,
+  "bootstrap_replicates": 10000,
+  "sha256": {
+    "log": "628c23513ab62fdbbfe8c2e0da11fb6fc6e13aa2cc1d180e0745b1f094015b0d",
+    "config": "b56c763a89c684e89070e8f78fc69984e275ef33c15db1dc5aa6336fe698437d",
+    "runner": "751544302c3d0201d02122fc12ed6a860a1ca91426c6d1e97800b3ff1c0bd6e3"
+  }
+}

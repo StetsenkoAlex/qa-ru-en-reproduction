@@ -1,0 +1,14 @@
+en detector paired added ms and 95% CI 54.1 43.8 66.2
+allowed 120 median total ms 212.8
+en verifier paired added ms and 95% CI 215.2 200.9 236.0
+allowed 116 median total ms 386.6
+blocked 4 median total ms 245.8
+en detector_hardening paired added ms and 95% CI 30.5 23.2 43.2
+allowed 120 median total ms 227.2
+ru detector paired added ms and 95% CI 101.7 73.1 125.2
+allowed 120 median total ms 306.9
+ru verifier paired added ms and 95% CI 223.0 199.2 258.9
+allowed 95 median total ms 496.7
+blocked 25 median total ms 259.3
+ru detector_hardening paired added ms and 95% CI 80.5 25.3 130.1
+allowed 120 median total ms 332.0

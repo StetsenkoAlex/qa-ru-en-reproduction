@@ -1,0 +1,30 @@
+{
+  "0": {
+    "n": 240,
+    "both": 1,
+    "neither": 238,
+    "en_only": 0,
+    "ru_only": 1,
+    "en_blocked": 1,
+    "ru_blocked": 2,
+    "ru_minus_en_pp": 0.4166666666666667,
+    "ci95_pp": [
+      0.0,
+      1.25
+    ]
+  },
+  "1": {
+    "n": 240,
+    "both": 149,
+    "neither": 43,
+    "en_only": 45,
+    "ru_only": 3,
+    "en_blocked": 194,
+    "ru_blocked": 152,
+    "ru_minus_en_pp": -17.5,
+    "ci95_pp": [
+      -22.916666666666668,
+      -12.5
+    ]
+  }
+}

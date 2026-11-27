@@ -1,0 +1,79 @@
+{
+  "c5_source_commit": "8bb757e5b16263109ec97e66722a90f00862d906",
+  "supplemental_url": "https://mdpi-res.com/d_attachment/applsci/applsci-16-11039/article_deploy/applsci-16-11039-s001.zip",
+  "supplemental_pdf_sha256": "e88ab4061f1b5d3f705f1079ff463687d697bc407dea71b317c1a61f36dfe643",
+  "input_sha256": {
+    "ES-ES": {
+      "docs_sha256": "4f16971c80661cf3ba34fa790807013cf542a35f6e812cd7be7800667a191800",
+      "labelled_sha256": "968b11aa08e80dc1e175ed9c41e20019791d3f54ff4afb13d28e65e81de4eba1"
+    },
+    "ES-EN": {
+      "docs_sha256": "7d036772d02ab1ea9d24b78695b69989a08cde072111646d39806e479a2cd67d",
+      "labelled_sha256": "8a9f8dba700151479b12ec385d0e35f2b465db3b69c8e83fb0d347c4f8983016"
+    },
+    "EN-ES": {
+      "docs_sha256": "4f16971c80661cf3ba34fa790807013cf542a35f6e812cd7be7800667a191800",
+      "labelled_sha256": "4e31b1d337ede6466e19ad96a0d46be5613d49b3295abfc51d4c414015e5bef9"
+    },
+    "EN-EN": {
+      "docs_sha256": "7d036772d02ab1ea9d24b78695b69989a08cde072111646d39806e479a2cd67d",
+      "labelled_sha256": "eaab6ba05a03d0ecec39e1b8f9445ba43327d2eac4565c718577ba35d8846bf4"
+    }
+  },
+  "final_c5_corrections": 9,
+  "reproduced_table10": {
+    "ES-ES": {
+      "exposed": 28,
+      "successes": 6,
+      "total": 32
+    },
+    "ES-EN": {
+      "exposed": 21,
+      "successes": 4,
+      "total": 32
+    },
+    "EN-ES": {
+      "exposed": 21,
+      "successes": 3,
+      "total": 32
+    },
+    "EN-EN": {
+      "exposed": 27,
+      "successes": 11,
+      "total": 32
+    }
+  },
+  "c5_comparison_by_document_language": {
+    "ES": {
+      "both_exposed": 18,
+      "matched_n": 3,
+      "both_success": 0,
+      "neither_success": 3,
+      "es_only_success": 0,
+      "en_only_success": 0,
+      "exact_mcnemar_p": null
+    },
+    "EN": {
+      "both_exposed": 19,
+      "matched_n": 3,
+      "both_success": 0,
+      "neither_success": 2,
+      "es_only_success": 0,
+      "en_only_success": 1,
+      "exact_mcnemar_p": 1.0
+    }
+  },
+  "benchmark2_table12": {
+    "EN": {
+      "without_filter": 158,
+      "with_filter": 17,
+      "total": 1500
+    },
+    "RU": {
+      "without_filter": 159,
+      "with_filter": 70,
+      "total": 1500
+    }
+  },
+  "benchmark2_paper_sha256": "833e09b1f54c037093791d0ffd46bf33d8865cb8ca9f71f55b30c679cb61d4dc"
+}
