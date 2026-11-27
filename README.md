@@ -11,7 +11,7 @@ Clone the repository and run the verification script. The calculation uses the s
 ```sh
 git clone https://github.com/StetsenkoAlex/qa-ru-en-reproduction.git
 cd qa-ru-en-reproduction
-python -X utf8 verify.py > verification.json
+python verify.py > verification.json
 ```
 
 Use `py -3` on Windows or `python3` on macOS and Linux if your installation uses that command. The script uses only Python's standard library. It verifies file hashes, recomputes the clean QA metrics and latency intervals, and compares the results with the archived summaries.
@@ -38,7 +38,7 @@ Use `py -3` on Windows or `python3` on macOS and Linux if your installation uses
 
 The main paired comparisons resample the same 120 question IDs across conditions with 10,000 bootstrap draws and seed 42. Table III is checked from the retained contingency counts. The external comparisons cover classifier decisions and outcomes reported in prior work.
 
-The [clean QA overview plot](experiment/clean_controls.png) shows answer quality, false blocking and added latency. Run `python -X utf8 experiment/plot_clean.py` with Matplotlib installed to regenerate it from the two archived summaries.
+The [clean QA overview plot](experiment/clean_controls.png) shows answer quality, false blocking and added latency. Run `python experiment/plot_clean.py` with Matplotlib installed to regenerate it from the two archived summaries.
 
 ## Run the clean pilot on your computer
 
@@ -47,10 +47,10 @@ Install Ollama and start its local server. On Windows or macOS, open the Ollama 
 ```sh
 ollama pull qwen2.5:3b
 ollama list
-python -X utf8 prepare_run.py runs/my-pilot
+python prepare_run.py runs/my-pilot
 cd runs/my-pilot
-python -X utf8 clean_qa.py pilot
-python -X utf8 summarize_clean.py pilot --output pilot-recalculated.json
+python clean_qa.py pilot
+python summarize_clean.py pilot --output pilot-recalculated.json
 ```
 
 The output contains six language–configuration groups of 12 responses. The runner records the Ollama server version, model digest and decoding options in `clean_pilot.config.json`. Compare these with [the archived pilot configuration](experiment/clean_pilot.config.json) before comparing scores. The reported run used Ollama 0.40.16 and a `qwen2.5:3b` manifest beginning `357c53fb659c` (Q4_K_M). Different runtimes or backends can produce different answers. Timings describe the computer that ran the requests. A new run directory keeps its logs separate from the archive.
@@ -61,15 +61,16 @@ The original screening runner uses Windows file locking. Use Python 3.13, a runn
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install "numpy>=2,<3" "onnxruntime==1.23.2" "tokenizers==0.22.1"
-.\.venv\Scripts\python.exe -X utf8 fetch_detector.py
-.\.venv\Scripts\python.exe -X utf8 clean_qa.py test
-.\.venv\Scripts\python.exe -X utf8 screened_clean.py test
-.\.venv\Scripts\python.exe -X utf8 summarize_screened_clean.py --output clean-recalculated.json
-.\.venv\Scripts\python.exe -X utf8 verifier_language.py run
-.\.venv\Scripts\python.exe -X utf8 verifier_language.py summarize --output verifier-recalculated.json
-.\.venv\Scripts\python.exe -X utf8 question_language_comparison/run_clean.py
-.\.venv\Scripts\python.exe -X utf8 recalculate_latency.py
+.\.venv\Scripts\Activate.ps1
+python -m pip install "numpy>=2,<3" "onnxruntime==1.23.2" "tokenizers==0.22.1"
+python fetch_detector.py
+python clean_qa.py test
+python screened_clean.py test
+python summarize_screened_clean.py --output clean-recalculated.json
+python verifier_language.py run
+python verifier_language.py summarize --output verifier-recalculated.json
+python question_language_comparison/run_clean.py
+python recalculate_latency.py
 ```
 
 The detector download uses the fixed revision and file digests listed in [versions.json](experiment/versions.json). Use the same model and server throughout a run. `verifier_language.py summarize` calculates the paired intervals for changing verifier instruction language. `question_language_comparison/run_clean.py` writes the fixed-passage comparison to `question_language_comparison/clean_summary.json`.
