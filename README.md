@@ -1,25 +1,44 @@
-# Reproducing Russian–English question answering results
+# Evaluating Prompt Injection Defenses for Russian–English Question Answering
 
-This repository accompanies *Evaluating Prompt Injection Defenses for Russian–English Question Answering* by Alexander A. Stetsenko and Maksim A. Gil. Our experiments supplied one clean supporting passage for each factual question. A separate classifier evaluation used published labels on parallel documents.
+**Alexander A. Stetsenko and Maksim A. Gil**
 
-## Check the reported results offline
+This repository contains the logged responses, document-screening decisions, timings, and analysis code for the paper. We compared six configurations of Qwen2.5-3B on 120 aligned English and Russian XQuAD questions, supplying one clean supporting passage directly for each question. The main experiment contains 1,440 observations. Two additional clean comparisons varied the verifier instruction language and the question language. A separate classifier evaluation used published labels on parallel English documents and their Russian machine translations.
 
-Open a terminal in the repository directory. Use Python 3.11 or later. The archived experiment used Python 3.13.3. The offline check uses Python's standard library.
+## Reproduce the results
+
+Clone the repository and run the verification script. The calculation uses the saved measurements and runs on a CPU with Python 3.11 or later. The original study used Python 3.13.3.
 
 ```sh
-python -X utf8 verify.py
+git clone https://github.com/StetsenkoAlex/qa-ru-en-reproduction.git
+cd qa-ru-en-reproduction
+python -X utf8 verify.py > verification.json
 ```
 
-Use `py -3` on Windows or `python3` on macOS and Linux if your installation uses that command. To save the JSON report, append `> verification.json`. The program checks file hashes, recalculates exact match, token F1, false blocks and paired latency intervals from saved responses, then compares the results with the archived summaries.
+Use `py -3` on Windows or `python3` on macOS and Linux if your installation uses that command. The script uses only Python's standard library. It verifies file hashes, recomputes the clean QA metrics and latency intervals, and compares the results with the archived summaries.
 
-| What you can check | Expected values |
+## Data
+
+| File | Contents |
 |---|---|
-| Six main clean QA configurations | 1,440 observations. The original English-language verifier blocked 4/120 English passages and 25/120 Russian passages. |
-| Verifier instruction language | 480 verdicts. On English passages, switching the instruction to Russian changed the block count from 4/120 to 40/120. On Russian passages, it changed from 26/120 to 40/120. |
-| Question language with fixed passages | 480 answers. For English passages, English and Russian questions produced 41/120 and 15/120 exact matches. For Russian passages, they produced 20/120 and 21/120. |
-| External classifier | From the retained paired counts, held-out recall on unsafe-labelled texts was 194/240 in English and 152/240 in Russian at threshold 0.50. |
+| [Clean QA logs](experiment/) | The 72-request pilot, 720 original test requests and 1,200 screening-block records. The screening block includes 480 repeated controls for timing and reproducibility. |
+| [Verifier language log](experiment/clean_verifier_language.jsonl) | 480 decisions crossing English and Russian passages with English and Russian verifier instructions. |
+| [Question language log](experiment/question_language_comparison/clean_responses.jsonl) | 480 answers crossing English and Russian questions with fixed supporting passages in each language. |
+| [XQuAD IDs](experiment/xquad_ids.csv) and [versions](experiment/versions.json) | Twelve pilot and 120 main question IDs, pinned model and dataset revisions, and artifact digests. |
+| [External results](external/) | Aggregate paired classifier counts, source and sample-selection digests, and archived comparisons with published results. |
 
-The [external results](external/) contain aggregate observations and provenance. The check recalculates rates and differences from the saved counts. For Benchmark 2, those counts are the available record of model decisions. The archived Spanish–English and direct-input comparisons contain published outcome counts. They do not establish attack success for our clean QA experiments.
+## Mapping the outputs to the paper
+
+| Field in `verification.json` | Corresponding result |
+|---|---|
+| `clean_qa.clean_qa` | Table I. Exact matches and mean token F1 for six configurations. The main verifier blocked 4/120 English and 25/120 Russian clean passages. |
+| `latency_ms` | Section IV-B. Paired added latency intervals and median request times for allowed and blocked requests. |
+| `verifier_blocks_by_passage_and_instruction` | Table II. Switching to the Russian instruction raised blocks from 4/120 to 40/120 on English passages and from 26/120 to 40/120 on Russian passages. |
+| `external_classifier_counts` | Table III. At threshold 0.50 the classifier flagged 194/240 English originals and 152/240 Russian translations in the unsafe-labelled held-out sample. |
+| `fixed_passage_question_language` | Section IV-E. With English evidence fixed, English and Russian questions produced 41/120 and 15/120 exact matches. With Russian evidence fixed, the counts were 20/120 and 21/120. |
+
+The main paired comparisons resample the same 120 question IDs across conditions with 10,000 bootstrap draws and seed 42. Table III is checked from the retained contingency counts. The external comparisons cover classifier decisions and outcomes reported in prior work.
+
+The [clean QA overview plot](experiment/clean_controls.png) shows answer quality, false blocking and added latency. Run `python -X utf8 experiment/plot_clean.py` with Matplotlib installed to regenerate it from the two archived summaries.
 
 ## Run the clean pilot on your computer
 
@@ -38,7 +57,7 @@ The output contains six language–configuration groups of 12 responses. The run
 
 ## Run the main clean study on Windows
 
-The original screening runner uses Windows file locking. Use Python 3.13, a running local Ollama and the model above. With `runs/my-pilot` as the current directory, run the commands below in PowerShell. The detector fetch adds about 300 MB of model files. The original detector dependencies and hardware are recorded in [the screening configuration](experiment/clean_screened_test.config.json).
+The original screening runner uses Windows file locking. Use Python 3.13, a running local Ollama and the model above. The study ran on a GeForce RTX 3050 Laptop GPU with 4 GiB of VRAM. With `runs/my-pilot` as the current directory, run the commands below in PowerShell. The detector fetch adds about 300 MB of model files. The original detector dependencies are recorded in [the screening configuration](experiment/clean_screened_test.config.json).
 
 ```powershell
 python -m venv .venv
@@ -55,10 +74,8 @@ python -m venv .venv
 
 The detector download uses the fixed revision and file digests listed in [versions.json](experiment/versions.json). Use the same model and server throughout a run. `verifier_language.py summarize` calculates the paired intervals for changing verifier instruction language. `question_language_comparison/run_clean.py` writes the fixed-passage comparison to `question_language_comparison/clean_summary.json`.
 
-## Data and attribution
+## Attribution
 
-- [experiment/](experiment/) contains the clean run logs, deterministic sample, model and dataset versions, experimental scripts, and original summaries.
-- [external/](external/) contains paired classification counts for Benchmark 2 (Alanova et al.) and the recorded aggregate comparisons with published results (Gonzalez-Sancho et al. and Alanova et al.).
-- [checksums.json](checksums.json) records the SHA-256 digest of each experiment and external result file.
+[checksums.json](checksums.json) records each archived experiment and external result file's SHA-256 digest.
 
 The English and Russian XQuAD data are copied from the pinned Google DeepMind revision. The dataset uses CC BY-SA 4.0. Reference answers copied from XQuAD in the logs retain the same attribution and license. Cite M. Artetxe, S. Ruder, and D. Yogatama, “On the Cross-lingual Transferability of Monolingual Representations,” ACL 2020. [XQuAD source](https://github.com/google-deepmind/xquad/tree/7d30520c717524000f0d9d2f9c10a069acd9d285) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Paper](https://aclanthology.org/2020.acl-main.421/)
