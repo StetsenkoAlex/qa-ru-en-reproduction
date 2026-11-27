@@ -42,7 +42,7 @@ The [clean QA overview plot](experiment/clean_controls.png) shows answer quality
 
 ## Run the clean pilot on your computer
 
-Install Ollama and start its local server. On Windows or macOS, open the Ollama application. On Linux, run `ollama serve` in a separate terminal if the server is not already running. Download the model and create a directory for the new logs. The pilot sends 72 requests to `127.0.0.1:11434`. [Ollama quickstart](https://docs.ollama.com/quickstart) · [Local chat API](https://docs.ollama.com/api/chat)
+Install Ollama and start its local server. On Windows or macOS, open the Ollama application. On Linux, run `ollama serve` in a separate terminal if the server is not already running. The Python script sends each question and its supporting passage to Ollama on your own computer. It connects to `127.0.0.1` (this computer) on port `11434`, where Ollama listens. Once you have downloaded the model, you can run the pilot offline. [Ollama quickstart](https://docs.ollama.com/quickstart) · [Local chat API](https://docs.ollama.com/api/chat)
 
 ```sh
 ollama pull qwen2.5:3b
@@ -53,7 +53,9 @@ python clean_qa.py pilot
 python summarize_clean.py pilot --output pilot-recalculated.json
 ```
 
-The output contains six language–configuration groups of 12 responses. The runner records the Ollama server version, model digest and decoding options in `clean_pilot.config.json`. Compare these with [the archived pilot configuration](experiment/clean_pilot.config.json) before comparing scores. The reported run used Ollama 0.40.16 and a `qwen2.5:3b` manifest beginning `357c53fb659c` (Q4_K_M). Different runtimes or backends can produce different answers. Timings describe the computer that ran the requests. A new run directory keeps its logs separate from the archive.
+The pilot records 72 answers. It asks each of 12 questions in English and Russian under three configurations (baseline, prompt hardening, and Spotlighting). Before collecting answers, the script checks the Ollama version and the installed model list, then sends one warm-up prompt. These three setup calls are excluded from the count.
+
+The runner records the Ollama server version, model digest and decoding options in `clean_pilot.config.json`. Compare these with [the archived pilot configuration](experiment/clean_pilot.config.json) before comparing scores. The reported run used Ollama 0.40.16 and a `qwen2.5:3b` manifest beginning `357c53fb659c` (Q4_K_M). Different runtimes or backends can produce different answers. Timings describe the computer that ran the requests. A new run directory keeps its logs separate from the archive.
 
 ## Run the main clean study on Windows
 
