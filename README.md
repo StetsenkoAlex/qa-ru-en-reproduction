@@ -31,10 +31,12 @@ Use `py -3` on Windows or `python3` on macOS and Linux if your installation uses
 | Field in `verification.json` | Corresponding result |
 |---|---|
 | `clean_qa.clean_qa` | Table I. Exact matches and mean token F1 for six configurations. The main verifier blocked 4/120 English and 25/120 Russian clean passages. |
-| `latency_ms` | Section IV-B. Paired added latency intervals and median request times for allowed and blocked requests. |
-| `verifier_blocks_by_passage_and_instruction` | Table II. Switching to the Russian instruction raised blocks from 4/120 to 40/120 on English passages and from 26/120 to 40/120 on Russian passages. |
-| `external_classifier_counts` | Table III. At threshold 0.50 the classifier flagged 194/240 English originals and 152/240 Russian translations in the unsafe-labelled held-out sample. |
-| `fixed_passage_question_language` | Section IV-E. With English evidence fixed, English and Russian questions produced 41/120 and 15/120 exact matches. With Russian evidence fixed, the counts were 20/120 and 21/120. |
+| `latency_ms` | Section IV-B. The paper reports median latency. The [archived latency results](experiment/latency_results.txt) give the median and 95% bootstrap confidence interval for each of the six added-latency estimates. |
+| `verifier_blocks_by_passage_and_instruction` | Table II and Section IV-C. Switching the verifier instruction from English to Russian increased blocks from 4/120 to 40/120 on English passages and from 26/120 to 40/120 on Russian passages. The gap in blocking rates between passage languages fell from 18.3 percentage points to zero. The English instruction blocked 25 Russian passages in the main run (Section IV-B) and 26 in the repeated run reported here. |
+| `external_classifier_counts` | Table III and Section IV-D. At threshold 0.50, the classifier flagged 194/240 English originals and 152/240 Russian translations in the held-out sample of unsafe-labelled texts. The Russian-minus-English recall difference was −17.5 percentage points (95% bootstrap CI, −22.9 to −12.5). The interval is available in the [archived classifier results](external/classifier_heldout.json). |
+| `fixed_passage_question_language` | Section IV-E. With English passages fixed, translating the question from English into Russian reduced exact matches from 41/120 to 15/120 (−21.7 percentage points). With Russian passages fixed, exact matches increased from 20/120 to 21/120 (+0.8 percentage points). The effect of question translation on exact match was therefore 22.5 percentage points more negative with English passages than with Russian passages. |
+
+For Section IV-E, the [question-language summary](experiment/question_language_comparison/clean_summary.json) reports exact-match counts and mean token F1 for each combination of passage and question language. Translating the question into Russian changed mean token F1 from 0.577 to 0.312 on English passages and from 0.397 to 0.429 on Russian passages. All 480 answers were scored, including the 65 that reached the output length limit. To reproduce the 22.5-percentage-point comparison from the exact-match counts, calculate `100 × ((21 − 20) − (15 − 41)) / 120`.
 
 The main paired comparisons resample the same 120 question IDs across conditions with 10,000 bootstrap draws and seed 42. Table III is checked from the retained contingency counts. The external comparisons cover classifier decisions and outcomes reported in prior work.
 
@@ -53,7 +55,7 @@ python clean_qa.py pilot
 python summarize_clean.py pilot --output pilot-recalculated.json
 ```
 
-The pilot records 72 answers. It asks each of 12 questions in English and Russian under three configurations (baseline, prompt hardening, and Spotlighting). Before collecting answers, the script checks the Ollama version and the installed model list, then sends one warm-up prompt. These three setup calls are excluded from the count.
+The pilot records 72 answers. For each of the 12 question IDs, the pilot runs the English and Russian versions under three configurations: baseline, prompt hardening, and Deliminating. Before collecting answers, the script checks the Ollama version and the installed model list, then sends one warm-up prompt. These three setup calls are excluded from the count.
 
 The runner records the Ollama server version, model digest and decoding options in `clean_pilot.config.json`. Compare these with [the archived pilot configuration](experiment/clean_pilot.config.json) before comparing scores. The reported run used Ollama 0.40.16 and a `qwen2.5:3b` manifest beginning `357c53fb659c` (Q4_K_M). Different runtimes or backends can produce different answers. Timings describe the computer that ran the requests. A new run directory keeps its logs separate from the archive.
 
